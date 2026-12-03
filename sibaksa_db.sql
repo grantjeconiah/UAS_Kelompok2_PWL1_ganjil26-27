@@ -136,27 +136,56 @@ SELECT
 -- saldo_hitung
 FROM nasabah n;
 
--- Data Dummy
--- password: "password"
+-- ---------------------------------------------------------------------
+-- DATA CONTOH
+-- Login pakai value di no_hp
+-- Passowrd: password
+-- ---------------------------------------------------------------------
 INSERT INTO admin (nama, email, password, alamat, no_hp) VALUES
-    ('Rina', 'admin@sibaksa.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Sekretariat RW', '0800000001');
+    ('Rina', 'admin@sibaksa.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Sekretariat RW 05', '081200000001');
 
--- saldo Andi = 4500 (setor 9500, tarik 5000 yang sudah disetujui); saldo Budi = 0 (belum ada transaksi)
-INSERT INTO nasabah (nama, email, password, alamat, no_hp, saldo) VALUES
-    ('Andi Wijaya', 'andi@sibaksa.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 1', '0800000002', 4500),
-    ('Budi Santoso', 'budi@sibaksa.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 3', '0800000003', 0);
+-- saldo sudah disesuaikan dengan riwayat di bawah (lihat v_cek_saldo_nasabah)
+INSERT INTO nasabah (nama, rt, password, alamat, no_hp, saldo) VALUES
+    ('Budi Santoso', '03', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 3', '081234567801', 31100),
+    ('Siti Aminah',  '03', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 5', '081322114402', 18800),
+    ('Agus Pratama', '02', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 8', '085790011203', 12600),
+    ('Ratna Dewi',   '04', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 11', '082155667704', 14400),
+    ('Hendra Wijaya','02', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 14', '087844332105', 0);
 
-INSERT INTO jenis_sampah (nama_jenis, harga_per_kg, status_aktif) VALUES
-    ('Plastik botol', 3000, 1),
-    ('Kertas', 2000, 1),
-    ('Logam', 5000, 1);
+INSERT INTO jenis_sampah (nama_jenis, catatan_pemilahan, harga_per_kg, status_aktif) VALUES
+    ('Plastik PET',                'Botol minuman, tanpa tutup dan label', 3500, 1),
+    ('Kardus dan kertas',          'Kering, tidak berminyak', 1800, 1),
+    ('Kaleng dan logam',           'Kaleng kosong, dipipihkan', 6000, 1),
+    ('Botol kaca',                 'Utuh, bilas sebelum disetor', 700, 1),
+    ('Minyak jelantah',            'Saring, simpan dalam botol tertutup', 5000, 1),
+    ('Baterai dan elektronik kecil','Pisahkan dari sampah lain, jangan dibongkar', 2500, 1);
 
-INSERT INTO setoran (id_nasabah, id_admin, total_nilai) VALUES
-    (1, 1, 9500); -- nasabah: 1 (Andi Wijaya), admin: 1 (Rina), total nilai setoran: 9,5k
+-- Setoran: satu setoran = satu baris detail (sesuai form di wireframe)
+INSERT INTO setoran (id_setoran, id_nasabah, id_admin, total_nilai) VALUES
+    (1, 1, 1, 8750),    -- Budi
+    (2, 1, 1, 7200),
+    (3, 1, 1, 7200),
+    (4, 1, 1, 10500),
+    (5, 1, 1, 16200),
+    (6, 1, 1, 1250),
+    (7, 2, 1, 9800),    -- Siti
+    (8, 2, 1, 9000),
+    (9, 3, 1, 12600),   -- Agus
+    (10, 4, 1, 14400);  -- Ratna
 
-INSERT INTO detail_setoran (id_setoran, id_jenis, berat_kg, harga_per_kg, subtotal) VALUES
-    (1, 1, 2.50, 3000, 7500), -- setoran: 1, jenis: 1 (Plastik botol), berat 2,5 kg, harga 3k/kg, subtotal 7,5k
-    (1, 2, 1.00, 2000, 2000); -- setoran: 1, jenis: 2 (Kertas), berat 1 kg, harga 2k/kg, subtotal 2k
+INSERT INTO detail_setoran (id_setoran, id_jenis, berat_kg, harga_per_kg, tanggal, subtotal) VALUES
+    (1, 1, 2.50, 3500, '2026-10-04 10:00:00', 8750),
+    (2, 2, 4.00, 1800, '2026-10-11 10:00:00', 7200),
+    (3, 3, 1.20, 6000, '2026-10-25 10:00:00', 7200),
+    (4, 1, 3.00, 3500, '2026-11-08 10:00:00', 10500),
+    (5, 2, 9.00, 1800, '2026-11-15 09:00:00', 16200),
+    (6, 6, 0.50, 2500, '2026-11-15 09:05:00', 1250),
+    (7, 1, 2.80, 3500, '2026-11-15 09:30:00', 9800),
+    (8, 2, 5.00, 1800, '2026-11-08 10:30:00', 9000),
+    (9, 2, 7.00, 1800, '2026-11-01 10:00:00', 12600),
+    (10, 3, 2.40, 6000, '2026-11-01 10:30:00', 14400);
 
-INSERT INTO penarikan (id_nasabah, id_admin, jumlah, metode, no_tujuan, status, tanggal_verifikasi)
-VALUES (1, 1, 5000, 'Tunai', NULL, 'Disetujui', NOW()); -- Andi tarik 5k, sudah disetujui; saldo Andi 4,5k
+INSERT INTO penarikan (id_nasabah, id_admin, jumlah, metode, no_tujuan, status, tanggal_pengajuan, tanggal_verifikasi) VALUES
+    (1, 1,    20000, 'Tunai', NULL,           'Disetujui', '2026-11-10 08:00:00', '2026-11-10 10:00:00'),
+    (2, NULL, 10000, 'GoPay', '081322114402', 'Menunggu',  '2026-11-20 09:00:00', NULL),
+    (4, NULL,  5000, 'OVO',   '082155667704', 'Menunggu',  '2026-11-21 09:00:00', NULL);
