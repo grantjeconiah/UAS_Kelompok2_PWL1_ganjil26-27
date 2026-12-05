@@ -14,7 +14,7 @@ $nav   = $nav ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'SiBakSa') ?> - SiBakSa</title>
-    <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 </head>
 <body>
 <header class="topbar">
@@ -54,6 +54,6 @@ $nav   = $nav ?? '';
     <?php endforeach; ?>
 </nav>
 
-<script src="<?= e(asset('js/app.js')) ?>"></script>
+<script src="<?= e(asset('js/script.js')) ?>"></script>
 </body>
 </html>
