@@ -122,15 +122,13 @@ SELECT
 FROM nasabah n;
 
 -- ---------------------------------------------------------------------
--- DATA CONTOH (mengikuti contoh di wireframe Figma)
--- Kata sandi semua akun contoh: password
--- Login admin  : 081200000001  (Rina)
--- Login nasabah: 081234567801  (Budi Santoso), dst.
+-- Data Contoh
+-- Login pake no_hp
+-- pw: password
 -- ---------------------------------------------------------------------
 INSERT INTO admin (nama, email, password, alamat, no_hp) VALUES
     ('Rina', 'admin@sibaksa.test', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Sekretariat RW 05', '081200000001');
 
--- saldo sudah disesuaikan dengan riwayat di bawah (lihat v_cek_saldo_nasabah)
 INSERT INTO nasabah (nama, rt, password, alamat, no_hp, saldo) VALUES
     ('Budi Santoso', '03', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 3', '081234567801', 31100),
     ('Siti Aminah',  '03', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bojong Indah No. 5', '081322114402', 18800),
@@ -146,7 +144,6 @@ INSERT INTO jenis_sampah (nama_jenis, catatan_pemilahan, harga_per_kg, status_ak
     ('Minyak jelantah',            'Saring, simpan dalam botol tertutup', 5000, 1),
     ('Baterai dan elektronik kecil','Pisahkan dari sampah lain, jangan dibongkar', 2500, 1);
 
--- Setoran: satu setoran = satu baris detail (sesuai form di wireframe)
 INSERT INTO setoran (id_setoran, id_nasabah, id_admin, total_nilai) VALUES
     (1, 1, 1, 8750),    -- Budi
     (2, 1, 1, 7200),
